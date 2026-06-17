@@ -121,6 +121,57 @@ export default function App() {
   const [isJankenDueling, setIsJankenDueling] = useState(false);
   const [showVSDadScreen, setShowVSDadScreen] = useState(false);
 
+  // BGM Control
+  const bgmRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const audio = new Audio('/Funny-Bubbles-Happy-Classical-Music(chosic.com).mp3');
+    audio.loop = true;
+    audio.volume = 0.2; // 控えめで心地よい音量
+    bgmRef.current = audio;
+
+    if (soundEnabled) {
+      audio.play().catch(err => {
+        console.log("Autoplay blocked or waiting for user interaction:", err);
+      });
+    }
+
+    return () => {
+      audio.pause();
+      bgmRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const audio = bgmRef.current;
+    if (!audio) return;
+
+    if (soundEnabled) {
+      audio.play().catch(err => {
+        console.log("BGM play failed or waiting for gesture:", err);
+      });
+    } else {
+      audio.pause();
+    }
+  }, [soundEnabled]);
+
+  useEffect(() => {
+    const handleGesture = () => {
+      const audio = bgmRef.current;
+      if (audio && soundEnabled && audio.paused) {
+        audio.play().catch(() => {});
+      }
+    };
+
+    window.addEventListener('click', handleGesture);
+    window.addEventListener('touchstart', handleGesture);
+
+    return () => {
+      window.removeEventListener('click', handleGesture);
+      window.removeEventListener('touchstart', handleGesture);
+    };
+  }, [soundEnabled]);
+
   // Sound play wrapper
   const triggerSound = (type: 'win' | 'lose' | 'draw' | 'click' | 'impact' | 'powerUp') => {
     if (soundEnabled) {

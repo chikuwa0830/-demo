@@ -1,0 +1,6 @@
+{
+  "name": "ドキドキユウジ・ロウ",
+  "description": "最強の男ユウジ・ロウが内なる父ユウイチ・ロウとじゃんけんで対峙し、攻略対象と付き合うことを目指す運命介入型恋愛ノベルゲーム。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
